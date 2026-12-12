@@ -31,6 +31,17 @@
         android:layout_weight="9"
         android:orientation="vertical">
 
+        <TextView
+            android:id="@+id/tv_empty_leaderboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="@string/empty_leaderboard"
+            android:textColor="@color/whack_ink"
+            android:visibility="gone"
+            tools:visibility="gone" />
+
         <!-- The five examples exist only in Preview. Reveal rows as real scores arrive. -->
         <LinearLayout
             android:id="@+id/row_leaderboard_1"
