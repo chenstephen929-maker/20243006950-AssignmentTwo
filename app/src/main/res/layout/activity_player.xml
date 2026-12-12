@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    android:theme="@style/Theme.Material3.Light.NoActionBar">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:contentDescription="@string/whack_title"
+        android:scaleType="centerInside"
+        android:src="@drawable/img_wakamole_text" />
+
+    <TextView
+        android:id="@+id/tv_playerscore"
+        style="@style/WhackHeading"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="bottom|center_horizontal"
+        android:text="@string/score_initial"
+        android:textAlignment="center"
+        tools:text="Score: 2" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="20dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/et_playername"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="name"
+            android:hint="@string/enter_name"
+            android:imeOptions="actionDone"
+            android:inputType="textPersonName|textCapWords"
+            android:maxLines="1"
+            android:minHeight="48dp"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
+            android:textColor="@color/whack_ink" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="20dp"
+        android:layout_weight="6"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/WhackHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/avatar_colour" />
+
+        <!-- Keep the ID spelling used in Appendix A. -->
+        <RadioGroup
+            android:id="@+id/rg_avator"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rb_grey"
+                style="@style/AvatarOption"
+                android:text="@string/avatar_grey" />
+
+            <RadioButton
+                android:id="@+id/rb_blue"
+                style="@style/AvatarOption"
+                android:text="@string/avatar_blue" />
+
+            <RadioButton
+                android:id="@+id/rb_orange"
+                style="@style/AvatarOption"
+                android:text="@string/avatar_orange" />
+
+            <RadioButton
+                android:id="@+id/rb_green"
+                style="@style/AvatarOption"
+                android:text="@string/avatar_green" />
+
+            <RadioButton
+                android:id="@+id/rb_purple"
+                style="@style/AvatarOption"
+                android:text="@string/avatar_purple" />
+
+            <RadioButton
+                android:id="@+id/rb_pink"
+                style="@style/AvatarOption"
+                android:text="@string/avatar_pink" />
+        </RadioGroup>
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:padding="20dp">
+
+        <Button
+            android:id="@+id/btn_submit"
+            style="@style/WhackButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/submit_score"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
