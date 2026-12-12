@@ -23,14 +23,21 @@
         android:gravity="center"
         android:text="@string/leaderboard" />
 
-    <LinearLayout
-        android:id="@+id/leaderboard_rows"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_margin="20dp"
-        android:layout_weight="9"
-        android:orientation="vertical">
+        android:layout_weight="9">
 
+        <ListView
+            android:id="@+id/lv_leaderboard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            tools:listitem="@layout/item_leaderboard" />
+
+        <!-- ListView switches between the list and this sibling when the data is empty. -->
         <TextView
             android:id="@+id/tv_empty_leaderboard"
             android:layout_width="match_parent"
@@ -39,223 +46,6 @@
             android:padding="16dp"
             android:text="@string/empty_leaderboard"
             android:textColor="@color/whack_ink"
-            android:visibility="gone"
-            tools:visibility="gone" />
-
-        <!-- The five examples exist only in Preview. Reveal rows as real scores arrive. -->
-        <LinearLayout
-            android:id="@+id/row_leaderboard_1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:visibility="gone"
-            tools:visibility="visible">
-
-            <ImageView
-                android:id="@+id/iv_leaderboard_avatar1"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:contentDescription="@null"
-                android:scaleType="centerInside"
-                tools:src="@drawable/img_blue_mole" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_name1"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="3"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:padding="0dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="Judy scored:" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_score1"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:padding="10dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="16" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/row_leaderboard_2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:visibility="gone"
-            tools:visibility="visible">
-
-            <ImageView
-                android:id="@+id/iv_leaderboard_avatar2"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:contentDescription="@null"
-                android:scaleType="centerInside"
-                tools:src="@drawable/img_orange_mole" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_name2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="3"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:padding="0dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="Judy scored:" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_score2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:padding="10dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="7" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/row_leaderboard_3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:visibility="gone"
-            tools:visibility="visible">
-
-            <ImageView
-                android:id="@+id/iv_leaderboard_avatar3"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:contentDescription="@null"
-                android:scaleType="centerInside"
-                tools:src="@drawable/img_grey_mole" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_name3"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="3"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:padding="0dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="Mahnoor scored:" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_score3"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:padding="10dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="5" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/row_leaderboard_4"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:visibility="gone"
-            tools:visibility="visible">
-
-            <ImageView
-                android:id="@+id/iv_leaderboard_avatar4"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:contentDescription="@null"
-                android:scaleType="centerInside"
-                tools:src="@drawable/img_purple_mole" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_name4"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="3"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:padding="0dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="Mahnoor scored:" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_score4"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:padding="10dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="3" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/row_leaderboard_5"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:visibility="gone"
-            tools:visibility="visible">
-
-            <ImageView
-                android:id="@+id/iv_leaderboard_avatar5"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:contentDescription="@null"
-                android:scaleType="centerInside"
-                tools:src="@drawable/img_pink_mole" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_name5"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="3"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:padding="0dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="Mahnoor scored:" />
-
-            <TextView
-                android:id="@+id/tv_leaderboard_score5"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:padding="10dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textColor="@color/whack_ink"
-                tools:text="1" />
-        </LinearLayout>
-    </LinearLayout>
+            android:visibility="gone" />
+    </FrameLayout>
 </LinearLayout>
