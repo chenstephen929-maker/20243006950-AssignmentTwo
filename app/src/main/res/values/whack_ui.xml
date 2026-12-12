@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appendix E specifies the primary purple. -->
+    <color name="whack_purple">#6750A4</color>
+    <color name="whack_ink">#211F26</color>
+
+    <string name="whack_title">Whack-a-Mole</string>
+    <string name="play_game">Play Game</string>
+    <string name="leaderboard">Leaderboard</string>
+    <string name="timer_initial">Timer: 0</string>
+    <string name="score_initial">Score: 0</string>
+    <string name="hole_01">Hole 1, top left</string>
+    <string name="hole_02">Hole 2, top centre</string>
+    <string name="hole_03">Hole 3, top right</string>
+    <string name="hole_04">Hole 4, middle left</string>
+    <string name="hole_05">Hole 5, centre</string>
+    <string name="hole_06">Hole 6, middle right</string>
+    <string name="hole_07">Hole 7, bottom left</string>
+    <string name="hole_08">Hole 8, bottom centre</string>
+    <string name="hole_09">Hole 9, bottom right</string>
+    <string name="enter_name">Enter name</string>
+    <string name="avatar_colour">Avatar Colour</string>
+    <string name="avatar_grey">Grey</string>
+    <string name="avatar_blue">Blue</string>
+    <string name="avatar_orange">Orange</string>
+    <string name="avatar_green">Green</string>
+    <string name="avatar_purple">Purple</string>
+    <string name="avatar_pink">Pink</string>
+    <string name="submit_score">Submit</string>
+
+    <style name="WhackButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/whack_purple</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textAppearance">@style/TextAppearance.AppCompat.Large</item>
+    </style>
+
+    <style name="WhackHeading">
+        <item name="android:textColor">@color/whack_purple</item>
+        <item name="android:textAppearance">@style/TextAppearance.AppCompat.Headline</item>
+    </style>
+
+    <!-- The three cells in every horizontal row share the width equally. -->
+    <style name="MoleHole">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:padding">2dp</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:src">@drawable/img_without_mole</item>
+    </style>
+
+    <style name="AvatarOption" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.AppCompat.Large</item>
+        <item name="android:textColor">@color/whack_ink</item>
+    </style>
+</resources>
