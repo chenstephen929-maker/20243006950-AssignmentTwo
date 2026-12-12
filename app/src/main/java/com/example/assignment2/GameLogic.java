@@ -15,8 +15,17 @@ import java.util.function.IntConsumer;
 
 /** Controls one round. Timer callbacks and taps run on the main thread. */
 public final class GameLogic {
-    private static final long MOLE_DISPLAY_TIME = 1_000L;
-    private static final long GAME_DURATION = 30_000L;
+    private static final int HOLE_COUNT = 9;
+    private static final int NO_MOLE = -1;
+    private static final long SECOND_MS = 1_000L;
+    private static final long MOLE_DISPLAY_TIME = SECOND_MS;
+    private static final long GAME_DURATION = 30 * SECOND_MS;
+
+    private static final String STATE_END = "round_end";
+    private static final String STATE_NEXT_MOLE = "next_mole";
+    private static final String STATE_SCORE = "score";
+    private static final String STATE_INDEX = "mole_index";
+    private static final String STATE_VISIBLE = "mole_visible";
 
     private final Context context;
     private final TextView scoreTextView;
@@ -28,9 +37,10 @@ public final class GameLogic {
 
     private int currentScore;
     private int timeRemaining;
-    private int currentMoleIndex = -1;
+    private int currentMoleIndex = NO_MOLE;
     private boolean isGameRunning;
     private CountDownTimer gameTimer;
+    // Both deadlines use elapsedRealtime(), so a pause cannot extend the round.
     private long endTime;
     private long nextMoleAt;
     private IntConsumer onGameOver;
@@ -40,8 +50,8 @@ public final class GameLogic {
         this.context = context;
         scoreTextView = scoreText;
         timerTextView = timerText;
-        if (moleViews.size() != 9) {
-            throw new IllegalArgumentException("The board must have nine holes");
+        if (moleViews.size() != HOLE_COUNT) {
+            throw new IllegalArgumentException("Expected " + HOLE_COUNT + " holes");
         }
 
         for (int i = 0; i < moleViews.size(); i++) {
@@ -55,6 +65,7 @@ public final class GameLogic {
         onGameOver = listener;
     }
 
+    /** Start a new round or resume the saved one without resetting its score. */
     public void startGame() {
         if (isGameRunning) return;
         if (onGameOver == null) {
@@ -67,6 +78,7 @@ public final class GameLogic {
         isGameRunning = true;
         updateScoreText();
         startTimer();
+        // A round may already have expired while the activity was in the background.
         if (isGameRunning) startMoleLoop();
     }
 
@@ -79,7 +91,7 @@ public final class GameLogic {
         }
 
         updateTimerText(remaining);
-        gameTimer = new CountDownTimer(remaining, 1_000L) {
+        gameTimer = new CountDownTimer(remaining, SECOND_MS) {
             @Override
             public void onTick(long millisUntilFinished) {
                 updateTimerText(millisUntilFinished);
@@ -105,18 +117,20 @@ public final class GameLogic {
         }
 
         if (now >= nextMoleAt) {
-            int nextIndex;
-            do {
-                nextIndex = random.nextInt(moles.size());
-            } while (nextIndex == currentMoleIndex);
-            showMole(nextIndex);
-
-            // Align each new appearance to the round clock, even after a slow frame.
+            showMole(chooseNextHole());
             long elapsed = GAME_DURATION - (endTime - now);
-            nextMoleAt = now + MOLE_DISPLAY_TIME - elapsed % MOLE_DISPLAY_TIME;
+            nextMoleAt = now + millisUntilNextMole(elapsed);
         }
         long delay = Math.max(1L, nextMoleAt - SystemClock.elapsedRealtime());
         moleHandler.postDelayed(moleRunnable, delay);
+    }
+
+    private int chooseNextHole() {
+        int nextIndex;
+        do {
+            nextIndex = random.nextInt(moles.size());
+        } while (nextIndex == currentMoleIndex);
+        return nextIndex;
     }
 
     private void stopMoleLoop() {
@@ -130,7 +144,7 @@ public final class GameLogic {
     }
 
     private void hideMole() {
-        if (currentMoleIndex >= 0) {
+        if (currentMoleIndex != NO_MOLE) {
             moles.get(currentMoleIndex).setVisible(false);
         }
     }
@@ -141,7 +155,7 @@ public final class GameLogic {
         }
         // Reject a late tap even if the next callback is still waiting in the queue.
         long now = SystemClock.elapsedRealtime();
-        if (now >= nextMoleAt || now >= endTime) return;
+        if (!isTapInTime(now, nextMoleAt, endTime)) return;
 
         hideMole();
         currentScore++;
@@ -153,10 +167,27 @@ public final class GameLogic {
     }
 
     private void updateTimerText(long milliseconds) {
-        timeRemaining = (int) ((milliseconds + 999L) / 1_000L);
+        timeRemaining = secondsForDisplay(milliseconds);
         timerTextView.setText(context.getString(R.string.time_format, timeRemaining));
     }
 
+    // Keep a partial second visible until its final millisecond has passed.
+    static int secondsForDisplay(long remainingMs) {
+        if (remainingMs <= 0) return 0;
+        return (int) ((remainingMs - 1) / SECOND_MS + 1);
+    }
+
+    // Align the next appearance to the round clock even after a delayed callback.
+    static long millisUntilNextMole(long elapsedMs) {
+        return MOLE_DISPLAY_TIME - elapsedMs % MOLE_DISPLAY_TIME;
+    }
+
+    // A tap at either deadline is already too late.
+    static boolean isTapInTime(long now, long moleDeadline, long roundDeadline) {
+        return now < moleDeadline && now < roundDeadline;
+    }
+
+    /** Stop UI callbacks while the screen is away. Keep the original deadlines. */
     public void pauseGame() {
         isGameRunning = false;
         stopMoleLoop();
@@ -167,6 +198,7 @@ public final class GameLogic {
     }
 
     private void endGame() {
+        // The timer and the mole loop can reach the deadline on the same frame.
         if (!isGameRunning) return;
         pauseGame();
         hideMole();
@@ -176,20 +208,20 @@ public final class GameLogic {
 
     // Save the current appearance too, so rotation cannot give a second hit.
     public void saveState(Bundle out) {
-        out.putLong("round_end", endTime);
-        out.putLong("next_mole", nextMoleAt);
-        out.putInt("score", currentScore);
-        out.putInt("mole_index", currentMoleIndex);
-        out.putBoolean("mole_visible",
-                currentMoleIndex >= 0 && moles.get(currentMoleIndex).isVisible());
+        out.putLong(STATE_END, endTime);
+        out.putLong(STATE_NEXT_MOLE, nextMoleAt);
+        out.putInt(STATE_SCORE, currentScore);
+        out.putInt(STATE_INDEX, currentMoleIndex);
+        out.putBoolean(STATE_VISIBLE,
+                currentMoleIndex != NO_MOLE && moles.get(currentMoleIndex).isVisible());
     }
 
     public void restoreState(Bundle state) {
-        endTime = state.getLong("round_end");
-        nextMoleAt = state.getLong("next_mole");
-        currentScore = state.getInt("score");
-        currentMoleIndex = state.getInt("mole_index", -1);
-        if (currentMoleIndex >= 0 && state.getBoolean("mole_visible")) {
+        endTime = state.getLong(STATE_END);
+        nextMoleAt = state.getLong(STATE_NEXT_MOLE);
+        currentScore = state.getInt(STATE_SCORE);
+        currentMoleIndex = state.getInt(STATE_INDEX, NO_MOLE);
+        if (currentMoleIndex != NO_MOLE && state.getBoolean(STATE_VISIBLE)) {
             moles.get(currentMoleIndex).setVisible(true);
         }
     }
