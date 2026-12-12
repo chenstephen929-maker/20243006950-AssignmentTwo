@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="time_format">Time: %1$d</string>
+    <string name="score_format">Score: %1$d</string>
+    <string name="player_scored">%1$s scored:</string>
+    <string name="name_required">Enter your name</string>
+    <string name="avatar_required">Choose an avatar colour</string>
+    <string name="empty_leaderboard">No scores yet. Play a game to add one.</string>
+</resources>
